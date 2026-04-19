@@ -1,0 +1,47 @@
+{
+  "service": "saurce",
+  "schema_version": "lvm2.node_cave_manifest/1",
+  "machines": [
+    {
+      "id": "saurce:walletLedger",
+      "prefixes": ["wallet/"],
+      "structural_routes": [
+        "wallet/balance",
+        "wallet/list",
+        "wallet/get",
+        "wallet/transactions/list",
+        "wallet/hold/apply"
+      ],
+      "xstate_states": ["idle", "done"],
+      "xstate_events": ["ROUTE"]
+    },
+    {
+      "id": "saurce:investmentPolicy",
+      "prefixes": ["investment/"],
+      "structural_routes": ["investment/eligibility/evaluate", "investment/mode/enable"],
+      "xstate_states": ["idle", "done"],
+      "xstate_events": ["ROUTE"]
+    },
+    {
+      "id": "saurce:commerceWallet",
+      "prefixes": ["commerce/"],
+      "structural_routes": ["commerce/wallet/balance"],
+      "xstate_states": ["idle", "done"],
+      "xstate_events": ["ROUTE"]
+    },
+    {
+      "id": "saurce:cryptoPortfolio",
+      "prefixes": ["crypto/"],
+      "structural_routes": ["crypto/portfolio/snapshot"],
+      "xstate_states": ["idle", "done"],
+      "xstate_events": ["ROUTE"]
+    },
+    {
+      "id": "saurce:reviewQueue",
+      "prefixes": ["review/"],
+      "structural_routes": ["review/cabin/submit", "review/queue/list", "review/ticket/create"],
+      "xstate_states": ["idle", "done"],
+      "xstate_events": ["ROUTE"]
+    }
+  ]
+}

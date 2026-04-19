@@ -1,0 +1,15 @@
+# Review cabin — domain Tome fragment (saurce)
+tome_semver: "0.1.0"
+domain: review
+resource: cabin
+states:
+  - id: Idle
+    initial: true
+transitions:
+  - from: Idle
+    on: submit
+    structural_routes:
+      - review/cabin/submit
+    to: Idle
+    lvm_events:
+      - ReviewSubmitted

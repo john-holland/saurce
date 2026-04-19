@@ -1,0 +1,80 @@
+# Consumable UI Tome — authoritative in saurce; Cave serves as JSON via GET /tome/saurce-frontend
+tome_semver: "1.0.0"
+service: saurce
+surfaces:
+  - id: commerce_wallet
+    title: Commerce wallet
+  - id: crypto_portfolio
+    title: Crypto portfolio
+  - id: investment
+    title: Investment
+  - id: review_cabin
+    title: Cabin reviews
+allowed_routes:
+  - "saurce:wallet/balance"
+  - "saurce:wallet/list"
+  - "saurce:wallet/get"
+  - "saurce:wallet/transactions/list"
+  - "saurce:wallet/hold/apply"
+  - "saurce:commerce/wallet/balance"
+  - "saurce:crypto/portfolio/snapshot"
+  - "saurce:investment/eligibility/evaluate"
+  - "saurce:investment/mode/enable"
+  - "saurce:review/cabin/submit"
+  - "saurce:review/queue/list"
+  - "saurce:review/ticket/create"
+default_reply_mode: sync_http
+lvm_view_hints:
+  service: saurce
+
+robotcopy:
+  flows:
+    commerce_wallet_balance:
+      route: "saurce:commerce/wallet/balance"
+      requires_presence: false
+      payload_template:
+        wallet_id: "{{walletId}}"
+    crypto_portfolio_snapshot:
+      route: "saurce:crypto/portfolio/snapshot"
+      requires_presence: false
+      payload_template:
+        user_id: "{{userId}}"
+        wallet_id: "{{walletId}}"
+    investment_eligibility:
+      route: "saurce:investment/eligibility/evaluate"
+      requires_presence: false
+      payload_template:
+        item_id: "{{itemId}}"
+        hold_type: "{{holdType}}"
+        shipping_item_status: "{{shippingItemStatus}}"
+    investment_mode_enable:
+      route: "saurce:investment/mode/enable"
+      requires_presence: false
+      payload_template:
+        item_id: "{{itemId}}"
+        wallet_id: "{{walletId}}"
+        risk_percentage: "{{riskPercentage}}"
+        anti_collateral: "{{antiCollateral}}"
+        shipping_hold_2x_hint: "{{shippingHold2x}}"
+        risk_boundary_error: "{{riskBoundaryError}}"
+    review_cabin_submit:
+      route: "saurce:review/cabin/submit"
+      requires_presence: false
+      payload_template:
+        cabin_id: "{{cabinId}}"
+        reviewer_id: "{{reviewerId}}"
+        reviewer_name: "{{reviewerName}}"
+        rating: "{{rating}}"
+        title: "{{title}}"
+        content: "{{content}}"
+    review_queue_list:
+      route: "saurce:review/queue/list"
+      requires_presence: false
+      payload_template: {}
+    wallet_hold_apply:
+      route: "saurce:wallet/hold/apply"
+      requires_presence: false
+      payload_template:
+        wallet_id: "{{walletId}}"
+        item_id: "{{itemId}}"
+        lines: "{{lines}}"

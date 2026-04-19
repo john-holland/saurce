@@ -1,0 +1,108 @@
+{
+  "consumer": {
+    "name": "inventory-frontend"
+  },
+  "interactions": [
+    {
+      "description": "a Cave envelope for saurce wallet route",
+      "providerState": "saurce Cave is healthy",
+      "request": {
+        "body": {
+          "payload": {
+            "user_id": "u1"
+          },
+          "reply_mode": "sync_http",
+          "route": "saurce:wallet/balance",
+          "schema_version": "2.0",
+          "trace_id": "trace-2"
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "matchingRules": {
+          "$.body.payload.user_id": {
+            "match": "type"
+          },
+          "$.body.trace_id": {
+            "match": "type"
+          }
+        },
+        "method": "POST",
+        "path": "/cave/route"
+      },
+      "response": {
+        "body": {
+          "echoed_route": "saurce:wallet/balance",
+          "ok": true,
+          "service": "saurce"
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "matchingRules": {
+          "$.body.echoed_route": {
+            "match": "type"
+          }
+        },
+        "status": 200
+      }
+    },
+    {
+      "description": "investment eligibility evaluate",
+      "providerState": "saurce Cave is healthy",
+      "request": {
+        "body": {
+          "payload": {
+            "hold_type": "additional",
+            "item_id": "item_1",
+            "shipping_item_status": ""
+          },
+          "reply_mode": "sync_http",
+          "route": "saurce:investment/eligibility/evaluate",
+          "schema_version": "2.0",
+          "trace_id": "trace-inv"
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "matchingRules": {
+          "$.body.payload.item_id": {
+            "match": "type"
+          },
+          "$.body.trace_id": {
+            "match": "type"
+          }
+        },
+        "method": "POST",
+        "path": "/cave/route"
+      },
+      "response": {
+        "body": {
+          "hold_type": "additional",
+          "is_eligible": true,
+          "ok": true,
+          "service": "saurce"
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "status": 200
+      }
+    }
+  ],
+  "metadata": {
+    "pact-js": {
+      "version": "10.4.1"
+    },
+    "pactRust": {
+      "ffi": "0.4.0",
+      "models": "1.0.4"
+    },
+    "pactSpecification": {
+      "version": "2.0.0"
+    }
+  },
+  "provider": {
+    "name": "saurce-cave"
+  }
+}

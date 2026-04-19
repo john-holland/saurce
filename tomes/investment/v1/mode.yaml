@@ -1,0 +1,15 @@
+# Investment mode — domain Tome fragment (saurce)
+tome_semver: "0.1.0"
+domain: investment
+resource: mode
+states:
+  - id: Idle
+    initial: true
+transitions:
+  - from: Idle
+    on: enable
+    structural_routes:
+      - investment/mode/enable
+    to: Idle
+    lvm_events:
+      - InvestmentRiskModeEnabled

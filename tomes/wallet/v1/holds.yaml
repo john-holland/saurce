@@ -1,0 +1,15 @@
+# Wallet holds — domain Tome fragment (saurce) for LVM event names on mutating routes.
+tome_semver: "0.1.0"
+domain: wallet
+resource: holds
+states:
+  - id: Idle
+    initial: true
+transitions:
+  - from: Idle
+    on: hold_apply
+    structural_routes:
+      - wallet/hold/apply
+    to: Idle
+    lvm_events:
+      - WalletHoldApplied
